@@ -10,7 +10,19 @@ I designed it from real multi-depot transit operations and built it hands-on wit
 
 ## The problem
 
-Every shift, supervisors worked out by hand who holds which zone, when each person takes a break, and who covers their zone while they're away. They did it across many depots, with call-outs and late arrivals on top. Rosterly turns that into one click that is fair, checked against the rules, and recorded.
+In the multi-depot operation I supervise, a shift's schedule was planned by hand:
+
+- **Time:** it took **1–2 hours per shift**, and the result was cluttered and hard to read.
+- **Breaks:** they were bunched at the **start of the shift** instead of spread across it.
+- **Late notice:** assignments went out around **12:00pm**, which is hard on people who commute from far away.
+
+Rosterly is designed to fix all three:
+
+- **Under 10 minutes:** generating a shift takes about a minute, plus a quick review.
+- **Breaks spread across the shift:** within California meal and rest rules, and every zone stays covered while someone is on break.
+- **Earlier notice:** a schedule can be published as early as the day before, and each person sees their assignment on their phone.
+
+*Rosterly is a personal project and is not in use at any employer. The figures are estimates from my own experience.*
 
 ## What it does
 
