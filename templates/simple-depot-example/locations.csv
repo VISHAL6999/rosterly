@@ -1,0 +1,4 @@
+Location,Depot Type,Number of Zones,Number of L1,Number L2,VC,Tech Runner,Vehicle Operators
+Depot A,RO,4,2,2,1,0,0
+Depot B,RO + Tech,3,1,2,1,1,0
+Depot C,Validation,3,1,2,0,0,2

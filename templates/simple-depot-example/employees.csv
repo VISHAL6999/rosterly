@@ -1,0 +1,46 @@
+employee_id,Name,Role,Days,Start,End,Preferred Location 1
+E001,Depot A Morning L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot A
+E002,Depot A Morning L1 2,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot A
+E003,Depot A Morning L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot A
+E004,Depot A Morning L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot A
+E005,Depot A Morning Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot A
+E006,Depot A Afternoon L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot A
+E007,Depot A Afternoon L1 2,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot A
+E008,Depot A Afternoon L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot A
+E009,Depot A Afternoon L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot A
+E010,Depot A Afternoon Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot A
+E011,Depot A Night L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot A
+E012,Depot A Night L1 2,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot A
+E013,Depot A Night L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot A
+E014,Depot A Night L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot A
+E015,Depot A Night Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot A
+E016,Depot B Morning L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot B
+E017,Depot B Morning L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot B
+E018,Depot B Morning L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot B
+E019,Depot B Morning Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot B
+E020,Depot B Morning L1 3,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot B
+E021,Depot B Afternoon L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot B
+E022,Depot B Afternoon L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot B
+E023,Depot B Afternoon L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot B
+E024,Depot B Afternoon Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot B
+E025,Depot B Afternoon L1 3,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot B
+E026,Depot B Night L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot B
+E027,Depot B Night L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot B
+E028,Depot B Night L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot B
+E029,Depot B Night Vehicle Cleaner 1,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot B
+E030,Depot B Night L1 3,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot B
+E031,Depot C Morning L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot C
+E032,Depot C Morning L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot C
+E033,Depot C Morning L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot C
+E034,Depot C Morning L2 VO 1,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot C
+E035,Depot C Morning L2 VO 2,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00,15:00,Depot C
+E036,Depot C Afternoon L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot C
+E037,Depot C Afternoon L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot C
+E038,Depot C Afternoon L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot C
+E039,Depot C Afternoon L2 VO 1,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot C
+E040,Depot C Afternoon L2 VO 2,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,14:00,23:00,Depot C
+E041,Depot C Night L1 1,L1,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot C
+E042,Depot C Night L2 FDS 1,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot C
+E043,Depot C Night L2 FDS 2,L2 FDS,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot C
+E044,Depot C Night L2 VO 1,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot C
+E045,Depot C Night L2 VO 2,L2 VO,Mon;Tue;Wed;Thu;Fri;Sat;Sun,22:00,07:00,Depot C

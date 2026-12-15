@@ -1,0 +1,2 @@
+Location,Number of Zones,Zone Names,Neighboring Zones
+Example Depot,3,Zone 1; Zone 2; Tech Garage,"Zone 1 > Zone 2, Tech Garage | Zone 2 > Zone 1 | Tech Garage > Zone 1"

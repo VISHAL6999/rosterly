@@ -1,0 +1,19 @@
+Location,Number of Zones,Neighboring Zones,Zone,Shift,Role,Need,Start,End
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 1,Morning,L1,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 2,Morning,L1,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 3,Morning,L2 FDS,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 4,Morning,L2 FDS,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 5,Morning,L2 VO,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 6,Morning,L2 VO,1,06:00,15:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 1,Afternoon,L1,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 2,Afternoon,L1,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 3,Afternoon,L2 FDS,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 4,Afternoon,L2 FDS,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 5,Afternoon,L2 VO,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 6,Afternoon,L2 VO,1,14:00,23:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 1,Night,L1,1,22:00,07:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 2,Night,L1,1,22:00,07:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 3,Night,L2 FDS,1,22:00,07:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 4,Night,L2 FDS,1,22:00,07:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 5,Night,L2 VO,1,22:00,07:00
+Example Depot,6,Zone 1 > Zone 2 | Zone 2 > Zone 1 | Zone 3 > Zone 4 | Zone 4 > Zone 3 | Zone 5 > Zone 6 | Zone 6 > Zone 5,Zone 6,Night,L2 VO,1,22:00,07:00

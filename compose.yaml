@@ -1,0 +1,70 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ROSTERLY_MODE: production
+      ROSTERLY_ORIGIN: https://${ROSTERLY_DOMAIN:?Set ROSTERLY_DOMAIN in .env}
+      ROSTERLY_DATABASE: /data/registry.sqlite3
+      ROSTERLY_SIGNUP: "0"
+      ROSTERLY_CORPORATE_DOMAINS: ${ROSTERLY_CORPORATE_DOMAINS:-transdevus.com}
+      ROSTERLY_SMTP_HOST: ${ROSTERLY_SMTP_HOST:-}
+      ROSTERLY_SMTP_PORT: ${ROSTERLY_SMTP_PORT:-587}
+      ROSTERLY_SMTP_TLS: ${ROSTERLY_SMTP_TLS:-starttls}
+      ROSTERLY_SMTP_USER: ${ROSTERLY_SMTP_USER:-}
+      ROSTERLY_SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+      ROSTERLY_MAIL_FROM: ${ROSTERLY_MAIL_FROM:-}
+      ROSTERLY_TWILIO_SID: ${ROSTERLY_TWILIO_SID:-}
+      ROSTERLY_TWILIO_TOKEN: ${ROSTERLY_TWILIO_TOKEN:-}
+      ROSTERLY_TWILIO_FROM: ${ROSTERLY_TWILIO_FROM:-}
+    secrets:
+      - smtp_password
+    volumes:
+      - rosterly-data:/data
+    expose:
+      - "8787"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8787/api/health',headers={'Host':os.environ['ROSTERLY_ORIGIN'].split('://')[1]}); urllib.request.urlopen(r,timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  proxy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    environment:
+      ROSTERLY_DOMAIN: ${ROSTERLY_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  rosterly-data:
+  caddy-data:
+  caddy-config:
+
+secrets:
+  smtp_password:
+    file: ${ROSTERLY_SMTP_PASSWORD_FILE:-./secrets/smtp_password}

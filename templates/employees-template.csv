@@ -1,0 +1,3 @@
+employee_id,name,role,skills,days,start,end,preferred_location_1,preferred_location_2,preferred_location_3,blocked,off,active
+EMP-001,Alex Morgan,L1,L1;First aid,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Central Depot,Riverside Depot,North Depot,,,true
+EMP-002,Priya Shah,L2,L2,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Riverside Depot,Central Depot,North Depot,,,true

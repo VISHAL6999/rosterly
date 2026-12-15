@@ -1,0 +1,18 @@
+employee_id,name,role,days,start,end,preferred_location_1,breaks,blocked
+DEP-001,Demo L1 01,L1,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 1,12:00-12:30,Location 2;Location 3
+DEP-002,Demo L1 02,L1,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 1,,Location 2;Location 3
+DEP-003,Demo L2 FDS 03,L2 FDS,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 1,12:00-12:30,Location 2;Location 3
+DEP-004,Demo L2 FDS 04,L2 FDS,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 1,,Location 2;Location 3
+DEP-005,Demo Vehicle Cleaner 05,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 1,,Location 2;Location 3
+DEP-006,Demo L1 06,L1,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 2,,Location 1;Location 3
+DEP-007,Demo L2 FDS 07,L2 FDS,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 2,,Location 1;Location 3
+DEP-008,Demo L2 FDS 08,L2 FDS,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 2,,Location 1;Location 3
+DEP-009,Demo Tech Runner 09,Tech Runner,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 2,,Location 1;Location 3
+DEP-010,Demo Vehicle Cleaner 10,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 2,,Location 1;Location 3
+DEP-011,Demo L1 11,L1,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 3,,Location 1;Location 2
+DEP-012,Demo L2 FDS 12,L2 FDS,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 3,,Location 1;Location 2
+DEP-013,Demo L2 VO 13,L2 VO,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 3,,Location 1;Location 2
+DEP-014,Demo L2 VO 14,L2 VO,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 3,,Location 1;Location 2
+DEP-015,Demo Vehicle Cleaner 15,Vehicle Cleaner,Mon;Tue;Wed;Thu;Fri,09:00,17:00,Location 3,,Location 1;Location 2
+DEP-016,Demo L1 Relief,L1,Mon;Tue;Wed;Thu;Fri,11:30,13:00,Location 1,,Location 2;Location 3
+DEP-017,Demo L2 FDS Relief,L2 FDS,Mon;Tue;Wed;Thu;Fri,11:30,13:00,Location 1,,Location 2;Location 3
