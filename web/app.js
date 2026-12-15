@@ -2172,7 +2172,7 @@ function renderCompanySignup(step = 1, mode = 'register') {
   if (step === 1) {
     if (!signupDraft.timezone) signupDraft.timezone = browserZone();
     $('#app').innerHTML = signupShell(1, `<form id="company-step" class="auth-form signup-form"><h1>Tell us about your company.</h1><p>This is the name your managers and employees will see.</p><div id="auth-error" role="alert"></div>
-      ${field('company', 'Company name', signupDraft.company || '', 'text', '', 'required maxlength="180" autocomplete="organization" placeholder="e.g. Transdev"')}
+      ${field('company', 'Company name', signupDraft.company || '', 'text', '', 'required maxlength="180" autocomplete="organization" placeholder="e.g. Veydapure"')}
       <div class="name-row">${pubSelect('industry', 'Industry', INDUSTRIES, signupDraft.industry)}${pubSelect('size', 'Company size', COMPANY_SIZES, signupDraft.size)}</div>
       <label class="field">Time zone<select name="timezone" required>${zoneOptions(signupDraft.timezone)}</select><small>Shift times, reminders and auto-approval use this time zone. Branches can be changed later.</small></label>
       <button class="primary" type="submit">Continue</button></form>`);

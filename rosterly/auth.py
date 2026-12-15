@@ -107,7 +107,7 @@ class Auth:
     def __init__(self, store, policy=None):
         self.store = store
         self.policy = policy or EmailPolicy(
-            os.getenv("ROSTERLY_CORPORATE_DOMAINS", "transdevus.com")
+            os.getenv("ROSTERLY_CORPORATE_DOMAINS", "veydapure.com")
         )
         migrate_users(store.path)
         with store.connect() as db:

@@ -9,7 +9,7 @@ Production startup requires `ROSTERLY_MODE=production`, an HTTPS `ROSTERLY_ORIGI
 ## First deployment
 
 1. Provision a supported Linux host with Docker Engine / Compose, durable local storage, and a domain pointing to the host. Permit TCP 80/443 for Caddy's certificate issuance and HTTPS. Do not publish app port 8787.
-2. Configure SMTP and corporate-domain approval using `EMAIL-SETUP.md`. The initial allowed domain is `transdevus.com`. Mail delivery is required even for the initial company administrator. Store SMTP credentials privately using the supplied Docker secret. Then copy this source folder to the host. Copy `.env.example` to `.env`; set `ROSTERLY_DOMAIN` to the real hostname. Protect this file and the data volume.
+2. Configure SMTP and corporate-domain approval using `EMAIL-SETUP.md`. The initial allowed domain is `veydapure.com`. Mail delivery is required even for the initial company administrator. Store SMTP credentials privately using the supplied Docker secret. Then copy this source folder to the host. Copy `.env.example` to `.env`; set `ROSTERLY_DOMAIN` to the real hostname. Protect this file and the data volume.
 3. Build and create the first company before starting the service:
 
    ```sh

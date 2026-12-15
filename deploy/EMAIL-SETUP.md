@@ -1,12 +1,12 @@
 # Verified corporate email setup
 
-The initial approved domain is **transdevus.com**. This setting is configurable through `ROSTERLY_CORPORATE_DOMAINS`, a comma-separated list of exact, operator-approved domains. Do not add personal providers or approve a domain merely because someone requested it; corporate onboarding remains an operator responsibility.
+The initial approved domain is **veydapure.com**. This setting is configurable through `ROSTERLY_CORPORATE_DOMAINS`, a comma-separated list of exact, operator-approved domains. Do not add personal providers or approve a domain merely because someone requested it; corporate onboarding remains an operator responsibility.
 
 ## Google setup for the local pilot
 
 Double-click **Configure-Google-Email.command** with the regular Rosterly service stopped. It installs missing Python prerequisites if needed, asks for the Google sending mailbox and a hidden 16-character app password, saves private files, and checks SMTP authentication without sending any email. `.env` and the generated secret are owner-readable only; the secret directory is private. Existing unrelated company settings are retained. Environment variables still override `.env`.
 
-The preset is `smtp.gmail.com`, port `465`, implicit TLS, and the sending account as both username and From address. SMTP uses a packaged trusted CA bundle with certificate/hostname verification enabled. The sending account may be Gmail or Google Workspace; corporate sign-in still requires an approved transdevus.com address. Google delivery is separate from "Sign in with Google"; OAuth/Google SSO is not implemented.
+The preset is `smtp.gmail.com`, port `465`, implicit TLS, and the sending account as both username and From address. SMTP uses a packaged trusted CA bundle with certificate/hostname verification enabled. The sending account may be Gmail or Google Workspace; corporate sign-in still requires an approved veydapure.com address. Google delivery is separate from "Sign in with Google"; OAuth/Google SSO is not implemented.
 
 Create the app password through [Google's app-password settings](https://myaccount.google.com/apppasswords). Google requires 2-Step Verification for app passwords and may restrict availability for managed accounts; see [Google's official instructions](https://support.google.com/accounts/answer/185833). If company policy disallows app passwords, ask IT for an approved authenticated SMTP service rather than changing security policy. Use an authorized dedicated sending mailbox, not a normal Google account password.
 
@@ -42,7 +42,7 @@ The application supports any authenticated SMTP provider offering STARTTLS or im
 For local use, copy `.env.example` to `.env` in the application folder. The launcher and management commands read this as data (never execute shell statements). Set:
 
 ```dotenv
-ROSTERLY_CORPORATE_DOMAINS=transdevus.com
+ROSTERLY_CORPORATE_DOMAINS=veydapure.com
 ROSTERLY_ORIGIN=http://127.0.0.1:8787
 ROSTERLY_SMTP_HOST=smtp.your-approved-provider.com
 ROSTERLY_SMTP_PORT=587
@@ -68,13 +68,13 @@ Mail configuration must be ready before `manage.py create-company` or browser si
 
 ## Existing accounts and domain changes
 
-First back up and stop the service. The upgrade adds email-verification and corporate-domain columns, retains company/roster data, and revokes legacy sessions. For a company whose old primary account already uses transdevus.com, the user selects **Verify email / resend verification** on the sign-in screen.
+First back up and stop the service. The upgrade adds email-verification and corporate-domain columns, retains company/roster data, and revokes legacy sessions. For a company whose old primary account already uses veydapure.com, the user selects **Verify email / resend verification** on the sign-in screen.
 
 For an old company using a fictional or personal account:
 
 ```sh
 .venv/bin/python manage.py list-companies
-.venv/bin/python manage.py set-company-domain --company-id COMPANY_ID --domain transdevus.com --confirm
+.venv/bin/python manage.py set-company-domain --company-id COMPANY_ID --domain veydapure.com --confirm
 .venv/bin/python manage.py add-admin --company-id COMPANY_ID
 ```
 
@@ -85,7 +85,7 @@ Changing a company's domain resets verification for its users and revokes sessio
 For an operator-assisted resend:
 
 ```sh
-.venv/bin/python manage.py resend-verification --email name@transdevus.com
+.venv/bin/python manage.py resend-verification --email name@veydapure.com
 ```
 
 These commands use the service lock and require the application to be stopped. SMTP failures do not unlock accounts.

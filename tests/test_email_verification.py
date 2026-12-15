@@ -26,7 +26,7 @@ class CorporateEmailTests(unittest.TestCase):
                 "DATABASE": str(Path(self.temp.name) / "registry.sqlite3"),
                 "SIGNUP": True,
                 "MAILER": self.mail,
-                "CORPORATE_DOMAINS": ["transdevus.com", "othercorp.com"],
+                "CORPORATE_DOMAINS": ["veydapure.com", "othercorp.com"],
             }
         )
         self.client = self.app.test_client()
@@ -46,7 +46,7 @@ class CorporateEmailTests(unittest.TestCase):
     def get(self, path):
         return self.client.get(path, base_url="http://127.0.0.1:8787")
 
-    def register(self, email="owner@transdevus.com"):
+    def register(self, email="owner@veydapure.com"):
         return self.post(
             "/api/auth/register",
             {
@@ -60,14 +60,14 @@ class CorporateEmailTests(unittest.TestCase):
     def verify(self):
         return self.post("/api/auth/verify", {"token": self.mail.messages[-1][1]})
 
-    def login(self, email="owner@transdevus.com"):
+    def login(self, email="owner@veydapure.com"):
         return self.post("/api/auth/login", {"email": email, "password": PASSWORD})
 
     def test_signup_verification_then_login(self):
         r = self.register()
         self.assertEqual(r.status_code, 201, r.json)
         self.assertTrue(r.json["verification_required"])
-        self.assertEqual(self.mail.messages[-1][0], "owner@transdevus.com")
+        self.assertEqual(self.mail.messages[-1][0], "owner@veydapure.com")
         r = self.login()
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json["code"], "email_verification_required")
@@ -88,10 +88,10 @@ class CorporateEmailTests(unittest.TestCase):
             "a@proton.me",
             "a@mailinator.com",
             "a@unapproved.com",
-            "a@fake.transdevus.com",
-            "a@transdevus.com.evil.com",
+            "a@fake.veydapure.com",
+            "a@veydapure.com.evil.com",
             "a@example.com",
-            "a@transdevus.com.",
+            "a@veydapure.com.",
         ]:
             with self.subTest(email=email):
                 # Service-layer tests avoid the intended public-signup attempt limit.
@@ -101,18 +101,18 @@ class CorporateEmailTests(unittest.TestCase):
 
     def test_email_parser_ambiguities_are_rejected(self):
         for email in [
-            "Name <a@transdevus.com>",
-            "a@transdevus.com\r\nBcc: b@evil.com",
-            "a..b@transdevus.com",
-            '"a@evil.com"@transdevus.com',
-            "a@transdevus.com,other@evil.com",
-            " a@transdevus.com",
-            "a@transdevus.com/path",
+            "Name <a@veydapure.com>",
+            "a@veydapure.com\r\nBcc: b@evil.com",
+            "a..b@veydapure.com",
+            '"a@evil.com"@veydapure.com',
+            "a@veydapure.com,other@evil.com",
+            " a@veydapure.com",
+            "a@veydapure.com/path",
         ]:
             with self.subTest(email=email), self.assertRaises(ValueError):
                 self.auth.policy.email(email)
         self.assertEqual(
-            self.auth.policy.email("Name+tag@TRANSDEVUS.COM"), "name+tag@transdevus.com"
+            self.auth.policy.email("Name+tag@VEYDAPURE.COM"), "name+tag@veydapure.com"
         )
 
     def test_token_is_hashed_single_use_and_not_in_response(self):
@@ -137,7 +137,7 @@ class CorporateEmailTests(unittest.TestCase):
         self.register()
         old = self.mail.messages[-1][1]
         r = self.post(
-            "/api/auth/resend-verification", {"email": "owner@transdevus.com"}
+            "/api/auth/resend-verification", {"email": "owner@veydapure.com"}
         )
         self.assertEqual(r.status_code, 200)
         self.assertEqual(len(self.mail.messages), 2)
@@ -152,10 +152,10 @@ class CorporateEmailTests(unittest.TestCase):
         self.assertEqual(
             self.post("/api/auth/verify", {"token": token}).status_code, 400
         )
-        self.post("/api/auth/resend-verification", {"email": "owner@transdevus.com"})
+        self.post("/api/auth/resend-verification", {"email": "owner@veydapure.com"})
         with self.app.extensions["registry"].connect() as db:
             db.execute(
-                "UPDATE email_verifications SET email='different@transdevus.com'"
+                "UPDATE email_verifications SET email='different@veydapure.com'"
             )
         self.assertEqual(self.verify().status_code, 400)
         self.assertEqual(self.login().status_code, 403)
@@ -181,11 +181,11 @@ class CorporateEmailTests(unittest.TestCase):
             "confirm_password": PASSWORD,
         }
         self.assertEqual(self.post("/api/users", data, token).status_code, 400)
-        data["email"] = "staff@transdevus.com"
+        data["email"] = "staff@veydapure.com"
         self.assertEqual(self.post("/api/users", data, token).status_code, 201)
-        self.assertEqual(self.login("staff@transdevus.com").status_code, 403)
+        self.assertEqual(self.login("staff@veydapure.com").status_code, 403)
         self.assertEqual(self.verify().status_code, 200)
-        self.assertEqual(self.login("staff@transdevus.com").status_code, 200)
+        self.assertEqual(self.login("staff@veydapure.com").status_code, 200)
         self.assertEqual(
             self.get("/api/workspace").status_code, 428
         )  # still requires temporary-password change
@@ -194,10 +194,10 @@ class CorporateEmailTests(unittest.TestCase):
         self.register()
         self.verify()
         r1 = self.post(
-            "/api/auth/resend-verification", {"email": "owner@transdevus.com"}
+            "/api/auth/resend-verification", {"email": "owner@veydapure.com"}
         )
         r2 = self.post(
-            "/api/auth/resend-verification", {"email": "unknown@transdevus.com"}
+            "/api/auth/resend-verification", {"email": "unknown@veydapure.com"}
         )
         self.assertEqual(r1.json, r2.json)
         self.assertEqual(len(self.mail.messages), 1)
@@ -207,13 +207,13 @@ class CorporateEmailTests(unittest.TestCase):
         for _ in range(2):
             self.assertEqual(
                 self.post(
-                    "/api/auth/resend-verification", {"email": "owner@transdevus.com"}
+                    "/api/auth/resend-verification", {"email": "owner@veydapure.com"}
                 ).status_code,
                 200,
             )
         self.assertEqual(
             self.post(
-                "/api/auth/resend-verification", {"email": "owner@transdevus.com"}
+                "/api/auth/resend-verification", {"email": "owner@veydapure.com"}
             ).status_code,
             429,
         )
@@ -250,7 +250,7 @@ class CorporateEmailTests(unittest.TestCase):
             json={
                 "company": "C",
                 "name": "Owner",
-                "email": "a@transdevus.com",
+                "email": "a@veydapure.com",
                 "password": PASSWORD,
             },
             headers={"X-Rosterly-Request": "1"},
@@ -281,7 +281,7 @@ class CorporateEmailTests(unittest.TestCase):
              CREATE TABLE users(id TEXT PRIMARY KEY,name TEXT,email TEXT,password TEXT,role TEXT,active INTEGER,must_change INTEGER,company_id TEXT);
              CREATE TABLE sessions(token TEXT PRIMARY KEY,user_id TEXT,csrf TEXT,expires REAL);
              INSERT INTO companies VALUES ('c','Legacy',0);
-             INSERT INTO users VALUES ('u','Old','old@transdevus.com','unused','admin',1,0,'c');
+             INSERT INTO users VALUES ('u','Old','old@veydapure.com','unused','admin',1,0,'c');
              INSERT INTO sessions VALUES ('oldtoken','u','csrf',9999999999);
             """)
         migrated = Auth(store)
@@ -292,7 +292,7 @@ class CorporateEmailTests(unittest.TestCase):
             self.assertEqual(
                 db.execute("SELECT count(*) FROM sessions").fetchone()[0], 0
             )
-        self.assertEqual(migrated.company_domain("c"), "transdevus.com")
+        self.assertEqual(migrated.company_domain("c"), "veydapure.com")
 
     def test_personal_domains_cannot_be_allowlisted(self):
         with self.assertRaises(ValueError):
@@ -325,12 +325,12 @@ class SMTPTests(unittest.TestCase):
         ) as factory:
             smtp = factory.return_value.__enter__.return_value
             SMTPMailer("https://rosterly.company.test").send_verification(
-                "staff@transdevus.com", "random-test-token"
+                "staff@veydapure.com", "random-test-token"
             )
             context = smtp.starttls.call_args.kwargs["context"]
             self.assertTrue(context.check_hostname)
             message = smtp.send_message.call_args.args[0]
-            self.assertEqual(message["To"], "staff@transdevus.com")
+            self.assertEqual(message["To"], "staff@veydapure.com")
             self.assertIn("/#verify=random-test-token", message.get_content())
 
     def test_plaintext_smtp_and_invalid_sender_are_rejected(self):

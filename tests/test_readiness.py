@@ -16,7 +16,7 @@ class ReadinessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / ".env").write_text(
-                "ROSTERLY_CORPORATE_DOMAINS=transdevus.com\nROSTERLY_ORIGIN=http://127.0.0.1:8787\nROSTERLY_SMTP_PASSWORD=old-inline-secret\n# Keep this comment\n"
+                "ROSTERLY_CORPORATE_DOMAINS=veydapure.com\nROSTERLY_ORIGIN=http://127.0.0.1:8787\nROSTERLY_SMTP_PASSWORD=old-inline-secret\n# Keep this comment\n"
             )
             configure_google(root, "rosterly@company.test", "abcd efgh ijkl mnop")
             with patch.dict(os.environ, {}, clear=True):
@@ -29,7 +29,7 @@ class ReadinessTests(unittest.TestCase):
                 self.assertEqual(mailer.sender, "rosterly@company.test")
                 self.assertEqual(mailer.password, "abcdefghijklmnop")
                 self.assertEqual(
-                    os.environ["ROSTERLY_CORPORATE_DOMAINS"], "transdevus.com"
+                    os.environ["ROSTERLY_CORPORATE_DOMAINS"], "veydapure.com"
                 )
             text = (root / ".env").read_text()
             self.assertNotIn("old-inline-secret", text)

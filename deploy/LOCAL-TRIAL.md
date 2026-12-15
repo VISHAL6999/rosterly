@@ -3,7 +3,7 @@
 ## Corporate
 
 Run **Start-Rosterly.command** and open http://127.0.0.1:8787/.
-The default approved domain is **transdevus.com**. A registered account must
+The default approved domain is **veydapure.com**. A registered account must
 verify mailbox ownership through an emailed link before signing in. Configure
 Google/SMTP privately using Configure-Google-Email.command. Corporate accounts,
 workspaces and private configuration remain under `data` and `.env`.

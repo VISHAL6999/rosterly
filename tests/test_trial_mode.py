@@ -145,12 +145,12 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(result.status_code, 400)
 
     def test_default_corporate_policy_unchanged(self):
-        policy = EmailPolicy(["transdevus.com"])
-        self.assertEqual(policy.email("Demo@transdevus.com"), "demo@transdevus.com")
+        policy = EmailPolicy(["veydapure.com"])
+        self.assertEqual(policy.email("Demo@veydapure.com"), "demo@veydapure.com")
         for email in [
             "demo@gmail.com",
             "demo@yahoo.com",
-            "demo@transdevus.com.attacker.com",
+            "demo@veydapure.com.attacker.com",
         ]:
             with self.subTest(email=email), self.assertRaises(ValueError):
                 policy.email(email)
@@ -166,7 +166,7 @@ class TrialTests(unittest.TestCase):
         data = dict(
             company="Company",
             name="Test",
-            email="demo@transdevus.com",
+            email="demo@veydapure.com",
             password=PASSWORD,
         )
         registered = client.post(
@@ -187,7 +187,7 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(login.json["code"], "email_verification_required")
 
     def test_database_editions_cannot_be_interchanged(self):
-        self.register("a@transdevus.com")
+        self.register("a@veydapure.com")
         with self.assertRaisesRegex(ValueError, "cannot be interchanged"):
             create_app(dict(MODE="local", DATABASE=self.config["DATABASE"]))
         corporate = self.root / "corporate/registry.sqlite3"

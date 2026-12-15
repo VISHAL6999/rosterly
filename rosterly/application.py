@@ -71,7 +71,7 @@ def create_app(config=None):
         SIGNUP=None,
         ORIGIN=os.getenv("ROSTERLY_ORIGIN", "http://127.0.0.1:8787"),
         DEMO=False,
-        CORPORATE_DOMAINS=os.getenv("ROSTERLY_CORPORATE_DOMAINS", "transdevus.com"),
+        CORPORATE_DOMAINS=os.getenv("ROSTERLY_CORPORATE_DOMAINS", "veydapure.com"),
         MAILER=None,
         SETUP_TOKEN=None,
     )
@@ -959,7 +959,7 @@ def create_app(config=None):
 
     @app.post("/api/auth/staff-company")
     def staff_company():
-        """Name the company on the sign-up form ("Transdev ID") once it is known."""
+        """Name the company on the sign-up form ("Veydapure ID") once it is known."""
         data = json_body()
         throttle("staff-company:" + str(request.remote_addr), 60)
         companies = staff_companies(data)

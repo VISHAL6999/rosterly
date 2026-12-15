@@ -37,7 +37,7 @@ def configure_google(root, sender, password):
     existing = (
         env.read_text()
         if env.exists()
-        else "ROSTERLY_CORPORATE_DOMAINS=transdevus.com\nROSTERLY_ORIGIN=http://127.0.0.1:8787\n"
+        else "ROSTERLY_CORPORATE_DOMAINS=veydapure.com\nROSTERLY_ORIGIN=http://127.0.0.1:8787\n"
     )
     secrets = root / "secrets"
     if secrets.is_symlink():

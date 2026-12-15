@@ -191,9 +191,9 @@ vm.runInContext('api=async()=>snapshot; modal=(...args)=>{capturedModal=args}',c
   assert.ok(!element.innerHTML.includes('Personal email accounts are not permitted'));
   assert.equal(vm.runInContext("passwordStrength('short')",context),0);
   assert.ok(vm.runInContext("passwordStrength('A long Passphrase 2030')",context)>=3);
-  vm.runInContext("authState={signup_enabled:true,approved_domains:['transdevus.com']};renderCompanySignup(2)",context);
+  vm.runInContext("authState={signup_enabled:true,approved_domains:['veydapure.com']};renderCompanySignup(2)",context);
   assert.ok(element.innerHTML.includes('Create workspace &amp; verify email')||element.innerHTML.includes('Create workspace & verify email'));
-  assert.ok(element.innerHTML.includes('transdevus.com'));
+  assert.ok(element.innerHTML.includes('veydapure.com'));
   vm.runInContext("signupDraft={company:'Acme',first_name:'Dana'};renderCompanySignup(3)",context);
   assert.ok(element.innerHTML.includes('Acme is ready')&&element.innerHTML.includes('Open my workspace'));
   console.log('PASS: trial and corporate sign-up screens show distinct email rules');
